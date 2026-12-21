@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sổ tay Đoàn viên điện tử</title>
+  <style>
+    :root { --primary: #0056b3; --accent: #d9232e; --bg: #f4f6f9; --card: #ffffff; }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body { margin: 0; background: var(--bg); color: #1f2937; padding-bottom: 76px; }
+    header { background: linear-gradient(135deg, var(--primary), #003366); color: #fff; padding: 18px 16px; }
+    header h1 { margin: 0; font-size: 1.2rem; }
+    header p { margin: 4px 0 0; font-size: 0.85rem; opacity: 0.9; }
+    main { max-width: 720px; margin: 16px auto; padding: 0 12px; }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+    .card { background: var(--card); border-radius: 12px; padding: 16px; margin-bottom: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+    .badge { display: inline-block; background: #e6f0ff; color: var(--primary); font-weight: 600; font-size: 0.78rem; padding: 3px 8px; border-radius: 999px; margin-bottom: 6px; }
+    .song-lyrics { white-space: pre-line; background: #f8fafc; padding: 12px; border-radius: 8px; border-left: 4px solid var(--accent); font-size: 0.95rem; }
+    .btn { background: var(--primary); color: #fff; border: none; padding: 10px 14px; border-radius: 8px; cursor: pointer; font-weight: 600; margin-top: 8px; }
+    .option { display: block; width: 100%; text-align: left; background: #f8fafc; border: 1px solid #cbd5e1; padding: 10px 12px; border-radius: 8px; margin: 6px 0; cursor: pointer; }
+    .option.correct { background: #dcfce7; border-color: #16a34a; }
+    .option.wrong { background: #fee2e2; border-color: #dc2626; }
+    nav.bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; background: #fff; border-top: 1px solid #e2e8f0; display: flex; justify-content: space-around; padding: 8px 4px; }
+    nav.bottom-nav button { background: none; border: none; color: #64748b; font-size: 0.78rem; font-weight: 600; cursor: pointer; padding: 6px; }
+    nav.bottom-nav button.active { color: var(--primary); }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Sổ tay Đoàn viên điện tử</h1>
+    <p>Lịch sử • Bài hát • Trò chơi Đảng – Đoàn • Mã QR</p>
+  </header>
+
+  <main>
+    <section id="tab-history" class="tab-panel active">
+      <div class="card">
+        <span class="badge">26/03/1931</span>
+        <h3>Ngày thành lập Đoàn</h3>
+        <p>Tại Hội nghị Trung ương Đảng lần thứ hai, đường lối xây dựng tổ chức thanh niên cộng sản được xác định, đặt nền móng cho Đoàn TNCS Hồ Chí Minh.</p>
+      </div>
+      <div class="card">
+        <span class="badge">Mốc rèn luyện</span>
+        <h3>Thanh niên xung kích – Sáng tạo</h3>
+        <p>Phát huy tinh thần xung kích trong học tập, huấn luyện, chuyển đổi số và giữ vững kỷ luật tập thể.</p>
+      </div>
+    </section>
+
+    <section id="tab-songs" class="tab-panel">
+      <div class="card">
+        <span class="badge">Bài hát truyền thống</span>
+        <h3>Thanh niên làm theo lời Bác</h3>
+        <div class="song-lyrics">Không ngại gian khó, ta đi tới tương lai...
+(Cập nhật đầy đủ lời chuẩn theo tài liệu chính thống của đơn vị/tổ chức)</div>
+      </div>
+    </section>
+
+    <section id="tab-quiz" class="tab-panel">
+      <div class="card">
+        <span class="badge">Trò chơi nhanh</span>
+        <div id="quiz-box"></div>
+        <button class="btn" id="next-btn" onclick="nextQuestion()">Câu tiếp theo</button>
+      </div>
+    </section>
+
+    <section id="tab-qr" class="tab-panel">
+      <div class="card">
+        <span class="badge">Triển khai QR</span>
+        <h3>Hướng dẫn gắn mã QR</h3>
+        <p>1. Xuất bản trang này lên đường link HTTPS công khai.<br>
+           2. Tạo mã QR trỏ về link đó và in đặt tại phòng sinh hoạt/bảng tin.<br>
+           3. Hướng dẫn đoàn viên chọn <em>Thêm vào Màn hình chính</em> để mở nhanh như ứng dụng.</p>
+      </div>
+    </section>
+  </main>
+
+  <nav class="bottom-nav">
+    <button class="active" onclick="openTab('tab-history', this)">Lịch sử</button>
+    <button onclick="openTab('tab-songs', this)">Bài hát</button>
+    <button onclick="openTab('tab-quiz', this)">Trò chơi</button>
+    <button onclick="openTab('tab-qr', this)">Mã QR</button>
+  </nav>
+
+  <script>
+    const questions = [
+      {
+        q: "Đoàn TNCS Hồ Chí Minh được thành lập vào ngày, tháng, năm nào?",
+        options: ["26/03/1931", "03/02/1930", "19/05/1941"],
+        answer: 0,
+        explain: "Ngày 26/3/1931 là ngày thành lập Đoàn TNCS Hồ Chí Minh."
+      },
+      {
+        q: "Khẩu hiệu hành động nổi bật của tuổi trẻ là gì?",
+        options: ["Đâu cần thanh niên có, việc gì khó có thanh niên", "Làm theo năng lực, hưởng theo nhu cầu", "Học, học nữa, học mãi"],
+        answer: 0,
+        explain: "Tinh thần xung kích, dấn thân luôn gắn với các nhiệm vụ khó."
+      }
+    ];
+    let idx = 0, score = 0;
+
+    function openTab(id, btn) {
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      btn.classList.add('active');
+    }
+
+    function renderQuiz() {
+      const box = document.getElementById('quiz-box');
+      if (idx >= questions.length) {
+        box.innerHTML = `<h3>Hoàn thành! Điểm: ${score}/${questions.length}</h3><button class="btn" onclick="restartQuiz()">Chơi lại</button>`;
+        document.getElementById('next-btn').style.display = 'none';
+        return;
+      }
+      const item = questions[idx];
+      document.getElementById('next-btn').style.display = 'inline-block';
+      box.innerHTML = `<h3>Câu ${idx + 1}: ${item.q}</h3>` + item.options.map((opt, i) =>
+        `<button class="option" onclick="checkAnswer(${i}, this)">${opt}</button>`
+      ).join('') + `<p id="explain" style="font-size:0.9rem;color:#334155;"></p>`;
+    }
+
+    function checkAnswer(i, el) {
+      const item = questions[idx];
+      const buttons = document.querySelectorAll('#quiz-box .option');
+      buttons.forEach(b => b.disabled = true);
+      if (i === item.answer) { el.classList.add('correct'); score++; }
+      else { el.classList.add('wrong'); buttons[item.answer].classList.add('correct'); }
+      document.getElementById('explain').textContent = item.explain;
+    }
+
+    function nextQuestion() { idx++; renderQuiz(); }
+    function restartQuiz() { idx = 0; score = 0; renderQuiz(); }
+    renderQuiz();
+  </script>
+</body>
+</html>
